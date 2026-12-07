@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wine Quality Prediction</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 450px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h1 {
+            text-align: center;
+            color: darkred;
+        }
+
+        input {
+            width: 95%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            background-color: darkred;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: maroon;
+        }
+
+        .result {
+            text-align: center;
+            margin-top: 20px;
+            color: green;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Wine Quality Prediction</h1>
+
+    <form action="/predict" method="POST">
+
+        <input type="number" name="fixed_acidity"
+        placeholder="Fixed Acidity" step="any" required>
+
+        <input type="number" name="volatile_acidity"
+        placeholder="Volatile Acidity" step="any" required>
+
+        <input type="number" name="citric_acid"
+        placeholder="Citric Acid" step="any" required>
+
+        <input type="number" name="residual_sugar"
+        placeholder="Residual Sugar" step="any" required>
+
+        <input type="number" name="chlorides"
+        placeholder="Chlorides" step="any" required>
+
+        <input type="number" name="free_sulfur_dioxide"
+        placeholder="Free Sulfur Dioxide" step="any" required>
+
+        <input type="number" name="total_sulfur_dioxide"
+        placeholder="Total Sulfur Dioxide" step="any" required>
+
+        <input type="number" name="density"
+        placeholder="Density" step="any" required>
+
+        <input type="number" name="pH"
+        placeholder="pH" step="any" required>
+
+        <input type="number" name="sulphates"
+        placeholder="Sulphates" step="any" required>
+
+        <input type="number" name="alcohol"
+        placeholder="Alcohol" step="any" required>
+
+        <input type="number" name="Id"
+        placeholder="ID" step="1" required>
+
+        <button type="submit">Predict Wine Quality</button>
+
+    </form>
+
+    {% if prediction_text is defined %}
+
+    <div class="result">
+        Predicted Wine Quality: {{ prediction_text }}
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
